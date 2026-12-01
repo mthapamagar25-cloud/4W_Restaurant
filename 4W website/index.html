@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4W · Dry-Aged Steaks &amp; Exceptional Seafood · South Croydon</title>
+<meta name="description" content="4W — dry-aged steaks and exceptional seafood at 1a Selsdon Road, South Croydon, CR2 6PU.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head><body>
+<nav><a class="logo" href="#top" aria-label="4W, back to top">4W</a><div><a class="h" href="#about">About</a><a class="h" href="#gallery">Gallery</a><a class="h" href="#menus">Menus</a><a class="h" href="#find">Find us</a><a href="#book" class="btn nbk" style="padding:9px 20px">Book a table</a><button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button></div></nav>
+<div class="mnav" id="mnav" hidden><div class="mnav-in"><a href="#about">About us</a><a href="#gallery">Gallery</a><a href="#menus">Our menus</a><a href="#steaks">The Butcher’s Selection</a><a href="#book">Book a table</a><a href="https://www.google.com/maps/search/?api=1&amp;query=1a+Selsdon+Road+South+Croydon+CR2+6PU" target="_blank" rel="noopener">Find us · 1a Selsdon Road, CR2 6PU</a></div></div>
+
+<header class="hero hs" id="top">
+<div class="slides" id="slides">
+<div class="sl on" data-img="fl"><div class="sbg"></div><div class="stx"><p class="sk">★ Dry-aged steaks · Exceptional seafood ★</p><h1>Welcome<br>to 4W</h1><p class="sp">Chargrilled steaks and seafood in South Croydon</p><button type="button" class="pill" data-act="book">Book a Table<i>→</i></button></div></div>
+<div class="sl" data-img="fi"><div class="sbg"></div><div class="stx"><h1>The Butcher’s<br>Selection</h1><p class="sp">Six cuts chargrilled to order, from sirloin to a 1kg tomahawk</p><button type="button" class="pill" data-act="steak">See the Cuts<i>→</i></button></div></div>
+<div class="sl" data-img="sm"><div class="sbg"></div><div class="stx"><h1>Raw Bar<br>&amp; Seafood</h1><p class="sp">Maldon rock oysters, king crab and lobster thermidor</p><button type="button" class="pill" data-act="sea">View Menu<i>→</i></button></div></div>
+<div class="sl" data-img="gr"><div class="sbg"></div><div class="stx"><h1>View Menu</h1><p class="sp">Starters, steaks, fish, pasta, salads and desserts</p><button type="button" class="pill" data-act="menus">Discover More<i>→</i></button></div></div>
+</div>
+<div class="sdots" id="sdots" role="tablist" aria-label="Slides"></div>
+<div class="sarr"><button type="button" id="sprev" aria-label="Previous slide">‹</button><button type="button" id="snext" aria-label="Next slide">›</button></div>
+<a class="sdown" href="#about" aria-label="Scroll down"><span></span>Scroll down</a>
+</header>
+
+<section id="about" class="concept"><div><h2>Our concept</h2>
+<p class="cbrand">4W</p>
+<p class="ctag">Dry-Aged Steaks | Exceptional Seafood</p>
+<p class="clead">A steak and seafood restaurant at 1a Selsdon Road, South Croydon.</p>
+<p>At 4W, everything begins with the grill. Our steaks are selected cuts, chargrilled and prepared to order, from a 300g dry-aged sirloin to a 1kg tomahawk to share.</p>
+<p>Alongside the grill, our raw bar and seafood menu brings Maldon rock oysters served over ice, king crab legs and claws, lobster thermidor and jumbo tiger prawns flambé to the table.</p>
+<p>From the kitchen there is grilled monkfish, butterflied sea bass, rack of lamb and confit duck leg, with pasta, risotto and fresh salads for every appetite.</p>
+<p>Whether you are joining us for a special celebration, a business dinner or an evening with friends, 4W is a place to sit back, choose your cut and enjoy exceptional food.</p>
+<p class="cclose">Welcome to 4W — where the flame meets the finest cuts, and every meal is worth celebrating.</p>
+<a class="btn ghost" href="#gallery">See the grill</a></div>
+<div class="facts"><div><b>The grill</b><span>Six selected cuts, chargrilled and prepared to order</span></div><div><b>Raw bar</b><span>Maldon rock oysters, king crab and lobster</span></div><div><b>From the kitchen</b><span>Monkfish, sea bass, rack of lamb and confit duck</span></div><div><b>Desserts</b><span>Crème brûlée, cheesecake, apple crumble and chocolate mousse</span></div><div><b>Find us</b><span><a href="https://www.google.com/maps/search/?api=1&amp;query=1a+Selsdon+Road+South+Croydon+CR2+6PU" target="_blank" rel="noopener">1a Selsdon Road, South Croydon, CR2 6PU</a></span></div></div></section>
+
+<section class="panels2" id="mpanels" aria-label="Our menus"></section>
+
+<section id="gallery"><h2>From the grill</h2><p class="lead">Tomahawk and fillet, chargrilled over open flame.</p><div class="gal" id="gal"></div></section>
+
+<section id="menus">
+<h2>The menus</h2>
+<p class="lead" id="mintro">Choose a menu to open it, then tap any section to see its dishes and prices. Please tell our team about any allergies or dietary requirements before ordering.</p>
+<div class="mcards" id="mcards"></div>
+<button type="button" class="back" id="mback" hidden onclick="closeMenus()">← All menus</button>
+<div class="tabs" role="tablist" id="tabs" hidden></div>
+<div id="menu" role="tabpanel" hidden aria-live="polite"><noscript>Please turn on JavaScript to browse the menus.</noscript></div>
+<p class="note">Please advise our team of allergies or dietary requirements before ordering. We cannot guarantee an allergen-free kitchen. Steak weights are approximate, before cooking. A discretionary 10% service charge will be added to your bill.</p>
+</section>
+
+<section class="band" id="steaks"><h2>The Butcher’s Selection</h2>
+<p class="lead">Chargrilled · Selected cuts · Prepared to order. Choose your garnish from the sides.</p>
+<div class="gp" id="cuts"></div>
+<div class="gp" style="grid-template-columns:1fr 1fr"><div><b>Sides · £6.95</b><span>Triple-cooked chips · Truffle Parmesan mash · Creamed spinach · Tenderstem broccoli</span></div><div><b>Steak sauces · £4.50</b><span>Béarnaise · Peppercorn · Red wine jus · Blue cheese</span></div></div>
+<a class="btn" href="#book">Book your table</a></section>
+
+<section class="bk" id="book"><div>
+<h2>Book your table</h2>
+<p class="lead">Pick a date and party size, choose an arrival time and book your table in seconds.</p>
+<div class="grid">
+<div>
+<div class="planwrap" id="planwrap"><p class="step" id="st2"><i>2</i>Choose your arrival time</p>
+<div class="slotcard">
+<p class="slothead" id="slothead">Arrival times</p>
+<div class="slots" id="slots" role="group" aria-label="Arrival times"></div>
+<p class="avail" id="avail" aria-live="polite"></p>
+<ol class="how"><li><b>Send your request</b><span>Choose a time and add your details.</span></li><li><b>Get your confirmation</b><span>Your booking is confirmed by email straight away, with a link to cancel if your plans change.</span></li><li><b>Larger groups</b><span>Groups of 9 or more are confirmed by our team. For more than 20 guests, please contact us.</span></li></ol>
+</div>
+</div></div>
+<div class="panel">
+<form id="f" onsubmit="return go(event)" novalidate>
+<p class="step" id="st1"><i>1</i>When are you coming?</p>
+<div class="two"><div><label for="d">Date</label><input type="date" id="d" required></div>
+<div><label for="g">Guests</label><select id="g"></select></div></div>
+<input type="hidden" id="tm">
+<p class="step" id="st3"><i>3</i>Your details</p>
+<label for="n">Full name</label><input id="n" autocomplete="name" maxlength="100" required>
+<div class="two"><div><label for="p">Phone</label><input id="p" type="tel" autocomplete="tel" maxlength="40" required></div>
+<div><label for="e">Email</label><input id="e" type="email" autocomplete="email" maxlength="254" required></div></div>
+<label for="x">Allergies or requests</label><textarea id="x" rows="2" maxlength="700" placeholder="A birthday, anniversary or preferred seating…"></textarea>
+<div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input id="hp" tabindex="-1" autocomplete="off"></div>
+<div class="sum" id="sum">Choose an arrival time.</div>
+<div class="msg" id="msg" role="alert"></div>
+<button type="submit" class="btn" id="sbtn" style="width:100%;margin-top:6px">Book a table</button>
+<p class="fine">You will receive a confirmation email for your booking.</p>
+</form>
+<div class="ok" id="ok" aria-live="polite"><h3 id="okh">Thank you</h3><p id="okp"></p><dl id="det"></dl><button class="btn ghost" style="margin-top:10px" onclick="location.reload()">Make another booking</button></div>
+</div></div></div></section>
+
+<section class="band" id="find"><h2>Find us</h2>
+<p class="lead">1a Selsdon Road, South Croydon, CR2 6PU</p>
+<div class="gp" style="grid-template-columns:1fr 1fr"><div><b>Address</b><span>4W<br>1a Selsdon Road<br>South Croydon<br>CR2 6PU</span></div><div><b>Reservations</b><span>Book online using the form above and you will receive a confirmation email. Groups of 9 or more are confirmed by our team.</span></div></div>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=1a+Selsdon+Road+South+Croydon+CR2+6PU" target="_blank" rel="noopener">Get directions</a></section>
+
+<footer><div><span class="logo">4W</span><span class="tri ft" aria-hidden="true"></span>Dry-aged steaks. Exceptional seafood.</div><div><h5>Visit</h5><a href="#book">Book a table</a><a href="#gallery">Gallery</a><address><a href="https://www.google.com/maps/search/?api=1&amp;query=1a+Selsdon+Road+South+Croydon+CR2+6PU" target="_blank" rel="noopener">1a Selsdon Road, South Croydon, CR2 6PU</a></address></div><div><h5>Menus</h5><a href="#menus" onclick="openMenu('ac')">À la carte</a><a href="#menus" onclick="openMenu('st')">The Butcher’s Selection</a><a href="#menus" onclick="openMenu('sf')">Raw bar &amp; seafood</a><a href="#menus" onclick="openMenu('ds')">Desserts, coffee &amp; tea</a><a href="#menus" onclick="openMenu('kd')">Kids’ menu</a></div></footer>
+<div class="bkpop" id="bkpop" role="dialog" aria-labelledby="bkpop-h" hidden>
+<button type="button" class="bkx" id="bkx" aria-label="Close">×</button>
+<p class="bkh" id="bkpop-h">Book your table</p>
+<p class="bks">Pick a day and party size, then choose your time.</p>
+<div class="bkrow"><input type="date" id="bkd" aria-label="Date"><select id="bkg" aria-label="Guests"></select></div>
+<button type="button" class="btn" id="bkgo">Find a table</button>
+</div>
+<div class="gbar" id="mbar"><button type="button" class="gup" id="gup" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M6 13l6-6 6 6M6 19l6-6 6 6"/></svg></button><a href="#book" class="gbtn">Book a Table</a></div>
+
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<script src="script.js?v=1" defer></script>
+</body></html>
