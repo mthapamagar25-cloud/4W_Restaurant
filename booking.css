@@ -1,0 +1,62 @@
+/* 4W – full-screen "Make a reservation" window (goes with booking.js) */
+html.rsv-open, html.rsv-open body { overflow: hidden }
+.rsv { position: fixed; inset: 0; z-index: 10000; background: #12261d; color: var(--ink); display: flex; flex-direction: column; opacity: 0; transform: translateY(14px); transition: opacity .25s, transform .25s }
+.rsv.in { opacity: 1; transform: none }
+.rsv[hidden] { display: none }
+.rsv-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-bottom: 1px solid var(--line); background: #0f2018 }
+.rsv-top .logo { color: var(--brass); font-size: 30px }
+.rsv-x { background: none; border: 1px solid var(--line); color: var(--ink); width: 44px; height: 44px; border-radius: 50%; font-size: 26px; line-height: 1; cursor: pointer }
+.rsv-x:hover { border-color: var(--brass); color: var(--brass) }
+.rsv-in { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 36px 24px 60px; max-width: 1080px; width: 100%; margin: 0 auto }
+.rsv h2 { display: flex; align-items: center; gap: 14px; font: 400 40px/1.1 'Cormorant Garamond', serif; margin: 0 0 22px; padding-bottom: 18px; border-bottom: 1px solid var(--line) }
+.rsv-ic { font-size: 28px; filter: grayscale(1) brightness(1.6) }
+ 
+.rsv-steps { list-style: none; padding: 0; margin: 0 0 28px; display: flex; gap: 8px; counter-reset: s }
+.rsv-steps li { flex: 1; counter-increment: s; font-size: 14px; letter-spacing: .04em; color: var(--mute); padding: 8px 0 0; border-top: 3px solid rgba(241,235,221,.12) }
+.rsv-steps li::before { content: counter(s) ". " }
+.rsv-steps li.on { color: var(--ink); border-color: var(--brass) }
+.rsv-steps li.done { color: var(--brass); border-color: rgba(201,164,92,.55) }
+ 
+.rsv-occ { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 26px }
+.rsv-card { text-align: left; background: rgba(241,235,221,.04); border: 1px solid var(--line); color: var(--ink); padding: 18px 18px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; font: 300 15px/1.5 Jost, sans-serif; border-radius: 4px; transition: border-color .2s, background .2s }
+.rsv-card:hover { border-color: var(--brass) }
+.rsv-card[aria-checked="true"] { border-color: var(--brass); background: rgba(201,164,92,.12); box-shadow: inset 0 0 0 1px var(--brass) }
+.rsv-card b { font: 500 22px 'Cormorant Garamond', serif }
+.rsv-card span { color: var(--mute) }
+.rsv-card .rsv-ci { font-size: 22px; color: var(--brass); filter: grayscale(1) brightness(1.5) }
+.rsv-card em { margin-top: auto; align-self: flex-end; font-style: normal; font-size: 13px; letter-spacing: .06em; padding: 5px 12px; background: var(--wine); color: #fff; border-radius: 2px }
+.rsv-card[aria-checked="true"] em { background: var(--brass); color: #1a1a12 }
+ 
+.rsv-row { display: flex; gap: 14px; align-items: flex-end }
+.rsv-row .two { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 }
+.rsv-row .two label { margin-top: 0 }
+.rsv-row .btn { height: 46px; padding: 0 34px; white-space: nowrap }
+ 
+.rsv .rsv-s { padding: 0; margin: 0; max-width: none; border: 0; background: none }
+.rsv-back { background: none; border: 0; color: var(--brass); font: 400 15px Jost, sans-serif; cursor: pointer; padding: 0; margin: 0 0 16px }
+.rsv-back:hover { text-decoration: underline }
+.rsv .step, .rsv #planwrap { display: none !important }
+.rsv #rsv-form { max-width: 560px }
+.rsv #rsv-form form, .rsv #rsv-form .ok { border: 1px solid var(--line); padding: 22px; background: rgba(0,0,0,.14) }
+ 
+.rsv-info { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; font-size: 14px; color: var(--mute); text-align: center }
+.rsv-info b { display: block; color: var(--brass); letter-spacing: .1em; text-transform: uppercase; font-size: 12px; font-weight: 500; margin-bottom: 4px }
+ 
+/* the booking section on the page is now a short invitation */
+.bk.bk-cta { text-align: center }
+.bk.bk-cta .lead { margin-left: auto; margin-right: auto }
+.bk.bk-cta .grid { display: none }
+ 
+@media (max-width: 760px) {
+  .rsv-top { padding: 10px 16px }
+  .rsv-in { padding: 24px 16px 48px }
+  .rsv h2 { font-size: 30px; margin-bottom: 16px; padding-bottom: 14px }
+  .rsv-steps li { font-size: 12px }
+  .rsv-occ { grid-template-columns: 1fr; gap: 10px }
+  .rsv-card { padding: 14px 16px }
+  .rsv-row { flex-direction: column; align-items: stretch }
+  .rsv-row .btn { width: 100% }
+  .rsv-info { grid-template-columns: 1fr; text-align: left }
+  .rsv #rsv-form form, .rsv #rsv-form .ok { padding: 16px }
+}
+ 
