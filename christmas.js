@@ -3,7 +3,7 @@
   var now=new Date(), y=now.getFullYear(), m=now.getMonth(), d=now.getDate();
   var season=(m===11)||(m===10&&d>=25)||(m===0&&d<=6);
   if(!season) return;
-  document.documentElement.classList.add('xmas');
+  document.documentElement.classList.add('x4w');
 
   function ready(fn){document.readyState!=='loading'?fn():document.addEventListener('DOMContentLoaded',fn)}
   ready(function(){

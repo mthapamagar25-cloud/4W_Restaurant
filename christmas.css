@@ -1,92 +1,93 @@
 /* 4W – Christmas decorations. Remove after the season: delete this file, christmas.js and their 2 lines in index.html.
-   Everything is scoped to html.xmas, which christmas.js only adds until 6 January. */
+   Everything is scoped to html.x4w, which christmas.js only adds until 6 January. */
 
 /* ---------- gold garland under the top bar ---------- */
-.xmas .xg{position:absolute;left:0;right:0;top:100%;height:38px;pointer-events:none;z-index:1;
+.x4w .xg{position:absolute;left:0;right:0;top:100%;height:38px;pointer-events:none;z-index:1;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='38'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe2a0'/%3E%3Cstop offset='.5' stop-color='%23e8b04a'/%3E%3Cstop offset='1' stop-color='%23b07a26'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 4Q90 40 180 4' fill='none' stroke='%23b07a26' stroke-width='4' opacity='.55'/%3E%3Cpath d='M0 4Q90 40 180 4' fill='none' stroke='url(%23g)' stroke-width='2.2'/%3E%3Cpath d='M0 4Q90 40 180 4' fill='none' stroke='%23fff3cf' stroke-width='3.4' stroke-dasharray='.1 7' stroke-linecap='round'/%3E%3Cg fill='url(%23g)'%3E%3Cpath d='M0 0l2.4 4.6L7 5.4l-3.4 3.2.8 4.8L0 11l-4.4 2.4.8-4.8L-7 5.4l4.6-.8z'/%3E%3Cpath d='M180 0l2.4 4.6 4.6.8-3.4 3.2.8 4.8L180 11l-4.4 2.4.8-4.8-3.4-3.2 4.6-.8z'/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0/180px 38px;
   filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
-.xmas .xg::before,.xmas .xg::after{content:"";position:absolute;inset:0;background-repeat:repeat-x;background-size:180px 38px}
+.x4w .xg::before,.x4w .xg::after{content:"";position:absolute;inset:0;background-repeat:repeat-x;background-size:180px 38px}
 /* bulbs: two layers that twinkle out of step */
-.xmas .xg::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='38'%3E%3Cdefs%3E%3CradialGradient id='w'%3E%3Cstop offset='0' stop-color='%23fffbe8'/%3E%3Cstop offset='.35' stop-color='%23ffe2a0'/%3E%3Cstop offset='1' stop-color='%23ffe2a0' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='45' cy='17' r='9' fill='url(%23w)'/%3E%3Ccircle cx='135' cy='17' r='9' fill='url(%23w)'/%3E%3C/svg%3E");animation:xtw 2.6s ease-in-out infinite}
-.xmas .xg::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='38'%3E%3Cdefs%3E%3CradialGradient id='r'%3E%3Cstop offset='0' stop-color='%23ffd0d6'/%3E%3Cstop offset='.35' stop-color='%23d23a50'/%3E%3Cstop offset='1' stop-color='%23d23a50' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='90' cy='22' r='9.5' fill='url(%23r)'/%3E%3C/svg%3E");animation:xtw 2.6s 1.3s ease-in-out infinite}
+.x4w .xg::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='38'%3E%3Cdefs%3E%3CradialGradient id='w'%3E%3Cstop offset='0' stop-color='%23fffbe8'/%3E%3Cstop offset='.35' stop-color='%23ffe2a0'/%3E%3Cstop offset='1' stop-color='%23ffe2a0' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='45' cy='17' r='9' fill='url(%23w)'/%3E%3Ccircle cx='135' cy='17' r='9' fill='url(%23w)'/%3E%3C/svg%3E");animation:xtw 2.6s ease-in-out infinite}
+.x4w .xg::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='38'%3E%3Cdefs%3E%3CradialGradient id='r'%3E%3Cstop offset='0' stop-color='%23ffd0d6'/%3E%3Cstop offset='.35' stop-color='%23d23a50'/%3E%3Cstop offset='1' stop-color='%23d23a50' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='90' cy='22' r='9.5' fill='url(%23r)'/%3E%3C/svg%3E");animation:xtw 2.6s 1.3s ease-in-out infinite}
 @keyframes xtw{0%,100%{opacity:1}50%{opacity:.25}}
 
 /* ---------- hanging baubles + greeting on the hero ---------- */
-.xmas .hero>.xb{opacity:1}
-.xmas .xb{position:absolute;top:0;z-index:3;width:2px;pointer-events:none;transform-origin:50% 0;animation:xsw 5s ease-in-out infinite alternate}
-.xmas .xb::before{content:"";position:absolute;left:0;top:0;width:1px;height:100%;background:linear-gradient(#e8b04a,#b07a26)}
-.xmas .xb i{position:absolute;top:100%;left:50%;width:46px;height:52px;margin-left:-23px;
+.x4w .hero>.xb{opacity:1}
+.x4w .xb{position:absolute;top:0;z-index:3;width:2px;pointer-events:none;transform-origin:50% 0;animation:xsw 5s ease-in-out infinite alternate}
+.x4w .xb::before{content:"";position:absolute;left:0;top:0;width:1px;height:100%;background:linear-gradient(#e8b04a,#b07a26)}
+.x4w .xb i{position:absolute;top:100%;left:50%;width:46px;height:52px;margin-left:-23px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 52'%3E%3Cdefs%3E%3CradialGradient id='b' cx='.35' cy='.35' r='.75'%3E%3Cstop offset='0' stop-color='%23fff3cf'/%3E%3Cstop offset='.3' stop-color='%23e8b04a'/%3E%3Cstop offset='1' stop-color='%236b4512'/%3E%3C/radialGradient%3E%3ClinearGradient id='c' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23b07a26'/%3E%3Cstop offset='.5' stop-color='%23ffe2a0'/%3E%3Cstop offset='1' stop-color='%23b07a26'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='23' cy='30' r='21' fill='url(%23b)'/%3E%3Cpath d='M3 27q20 8 40 0' fill='none' stroke='%2312261d' stroke-width='3' opacity='.55'/%3E%3Cpath d='M3 33q20 8 40 0' fill='none' stroke='%23fff3cf' stroke-width='1' stroke-dasharray='1 3' opacity='.8'/%3E%3Crect x='17' y='3' width='12' height='8' rx='2' fill='url(%23c)'/%3E%3Ccircle cx='23' cy='2.5' r='2.3' fill='none' stroke='%23e8b04a' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat center/contain;
   filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
-.xmas .xb.b1{left:9%;height:120px}
-.xmas .xb.b2{left:16%;height:84px;animation-delay:-2s;animation-duration:6s}
-.xmas .xb.b2 i{transform:scale(.72);transform-origin:50% 0}
-.xmas .xb.b3{right:11%;height:104px;animation-delay:-3.5s}
+.x4w .xb.b1{left:9%;height:120px}
+.x4w .xb.b2{left:16%;height:84px;animation-delay:-2s;animation-duration:6s}
+.x4w .xb.b2 i{transform:scale(.72);transform-origin:50% 0}
+.x4w .xb.b3{right:11%;height:104px;animation-delay:-3.5s}
 @keyframes xsw{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 
-.xmas .xmsg{position:absolute;left:0;right:0;top:118px;z-index:3;text-align:center;pointer-events:none;
+.x4w .xmsg{position:absolute;left:0;right:0;top:118px;z-index:3;text-align:center;pointer-events:none;
   font:italic 500 clamp(20px,2.2vw,28px)/1.2 'Cormorant Garamond',serif;letter-spacing:.06em;
   background:linear-gradient(180deg,#ffe2a0,#e8b04a 55%,#b07a26);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
-.xmas .xmsg small{display:block;font:400 11px Jost,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin-top:6px}
+.x4w .xmsg small{display:block;font:400 11px Jost,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin-top:6px}
 
 /* ---------- light snowfall (canvas made by christmas.js) ---------- */
-.xmas .xsnow{position:absolute;inset:0;z-index:2;pointer-events:none;width:100%;height:100%}
+.x4w .xsnow{position:absolute;inset:0;z-index:2;pointer-events:none;width:100%;height:100%}
 
 /* ---------- festive "Book a table" buttons ---------- */
-.xmas nav .nbk,.xmas .gbtn,.xmas #sbtn,.xmas .bkpop .btn,.xmas .bk .btn:not(.ghost),.xmas .rsv-row .btn{
+.x4w nav .nbk,.x4w .gbtn,.x4w #sbtn,.x4w .bkpop .btn,.x4w .bk .btn:not(.ghost),.x4w .rsv-row .btn{
   position:relative;color:#2a1c08!important;text-shadow:0 1px 0 rgba(255,243,207,.5);font-weight:500;
   background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%) -150% 0/250% 100% no-repeat,
              linear-gradient(180deg,#ffe2a0,#e8b04a 55%,#b07a26)!important;
   box-shadow:0 0 0 1px #b07a26,0 6px 18px rgba(232,176,74,.35);animation:xsh 4s ease-in-out infinite}
 @keyframes xsh{0%,55%{background-position:-150% 0,0 0}100%{background-position:250% 0,0 0}}
 /* holly sprig on the corner */
-.xmas nav .nbk::before,.xmas .gbar::before,.xmas .bkpop::before,.xmas .bk .panel::before,.xmas #sbtn::before{content:"";position:absolute;pointer-events:none;width:38px;height:30px;left:-14px;top:-15px;z-index:2;
+.x4w nav .nbk::before,.x4w .gbar::before,.x4w .bkpop::before,.x4w .bk .panel::before,.x4w #sbtn::before{content:"";position:absolute;pointer-events:none;width:38px;height:30px;left:-14px;top:-15px;z-index:2;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 30'%3E%3Cg stroke='%23e8b04a' stroke-width='.9' fill='%232f6b45'%3E%3Cpath d='M18 16C14 10 8 9 2 11c3 1 2 3 4 4-2 1 0 3-1 5 5 0 10-1 13-4z'/%3E%3Cpath d='M20 16c4-6 10-7 16-5-3 1-2 3-4 4 2 1 0 3 1 5-5 0-10-1-13-4z'/%3E%3C/g%3E%3Cg fill='%23b3263a' stroke='%236e1420' stroke-width='.6'%3E%3Ccircle cx='15.5' cy='19' r='3.6'/%3E%3Ccircle cx='22.5' cy='19' r='3.6'/%3E%3Ccircle cx='19' cy='13.5' r='3.6'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='14.4' cy='17.9' r='1'/%3E%3Ccircle cx='21.4' cy='17.9' r='1'/%3E%3Ccircle cx='17.9' cy='12.4' r='1'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;
   filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
-.xmas nav .nbk{overflow:visible}
-.xmas nav a.nbk::after{display:none}
+.x4w nav .nbk{overflow:visible}
+.x4w nav a.nbk::after{display:none}
 
 /* bottom "Book a Table" box: wrapped like a gift */
-.xmas .gbar{background:linear-gradient(180deg,#1a3a2b,#0d1f17)!important;border:1px solid #e8b04a;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 24px rgba(232,176,74,.25)}
-.xmas .gbar::before{left:-12px;top:-16px}
-.xmas .gbtn{font-size:22px;letter-spacing:.04em;overflow:visible;
+.x4w .gbar{background:linear-gradient(180deg,#1a3a2b,#0d1f17)!important;box-shadow:inset 0 0 0 1px #e8b04a,0 10px 30px rgba(0,0,0,.45),0 0 24px rgba(232,176,74,.25)}
+.x4w .gbar::before{left:-12px;top:-16px}
+.x4w .gbtn{font-size:22px;letter-spacing:.04em;overflow:visible;
   background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%) -150% 0/250% 100% no-repeat,
              linear-gradient(90deg,transparent 15%,#8a2b3a 15%,#a73548 17.5%,#8a2b3a 20%,transparent 20%),
              linear-gradient(180deg,#ffe2a0,#e8b04a 55%,#b07a26)!important}
-.xmas .gbtn::after{content:"";position:absolute;left:17.5%;top:-17px;width:44px;height:28px;margin-left:-22px;pointer-events:none;
+.x4w .gbtn::after{content:"";position:absolute;left:17.5%;top:-17px;width:44px;height:28px;margin-left:-22px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 28'%3E%3Cg fill='%238a2b3a' stroke='%23e8b04a' stroke-width='1'%3E%3Cpath d='M22 15C14 2 2 2 3 10s11 7 19 5z'/%3E%3Cpath d='M22 15c8-13 20-13 19-5s-11 7-19 5z'/%3E%3Cpath d='M20 16l-7 11 4-1 3 2 2-11z'/%3E%3Cpath d='M24 16l7 11-4-1-3 2-2-11z'/%3E%3C/g%3E%3Crect x='18.5' y='11' width='7' height='8' rx='2.5' fill='%23a73548' stroke='%23e8b04a'/%3E%3C/svg%3E") no-repeat center/contain;
   filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
-.xmas .gbtn small{display:block;font:500 10px Jost,sans-serif;letter-spacing:.3em;text-transform:uppercase;opacity:.75;margin-top:1px}
+.x4w .gbtn{padding:5px 9px 4px;line-height:1.05}
+.x4w .gbtn small{display:block;font:500 10px/1 Jost,sans-serif;letter-spacing:.3em;text-transform:uppercase;opacity:.75;margin-top:2px}
 
 /* booking pop-up, booking section and reservation window */
-.xmas .bkpop:not([hidden]){border-color:#e8b04a;box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 30px rgba(232,176,74,.22)}
-.xmas .bkpop::before{left:-10px;top:-14px;width:46px;height:36px}
-.xmas .bk{position:relative}
-.xmas .bk::before{content:"";position:absolute;left:0;right:0;top:0;height:38px;pointer-events:none;
+.x4w .bkpop:not([hidden]){border-color:#e8b04a;box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 30px rgba(232,176,74,.22)}
+.x4w .bkpop::before{left:-10px;top:-14px;width:46px;height:36px}
+.x4w .bk{position:relative}
+.x4w .bk::before{content:"";position:absolute;left:0;right:0;top:0;height:38px;pointer-events:none;
   background:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='38'%3E%3Cpath d='M0 4Q90 40 180 4' fill='none' stroke='%23e8b04a' stroke-width='2'/%3E%3Cpath d='M0 4Q90 40 180 4' fill='none' stroke='%23fff3cf' stroke-width='3.4' stroke-dasharray='.1 7' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='22' r='3.5' fill='%23b3263a'/%3E%3Ccircle cx='45' cy='17' r='3' fill='%23ffe2a0'/%3E%3Ccircle cx='135' cy='17' r='3' fill='%23ffe2a0'/%3E%3C/svg%3E") repeat-x 0 0/180px 38px}
-.xmas .bk h2::before,.xmas .bk h2::after{content:"\2726";color:#e8b04a;font-size:.5em;vertical-align:middle;margin:0 .6em}
-.xmas .bk .panel{position:relative}
-.xmas #sbtn::before{left:auto;right:-10px;top:-14px}
-.xmas .rsv-top{position:relative}
+.x4w .bk h2::before,.x4w .bk h2::after{content:"\2726";color:#e8b04a;font-size:.5em;vertical-align:middle;margin:0 .6em}
+.x4w .bk .panel{position:relative}
+.x4w #sbtn::before{left:auto;right:-10px;top:-14px}
+.x4w .rsv-top{position:relative}
 
 /* ---------- small screens ---------- */
 @media(max-width:860px){
-  .xmas .xg{height:28px;background-size:130px 28px}
-  .xmas .xg::before,.xmas .xg::after{background-size:130px 28px}
-  .xmas .xb.b2{display:none}
-  .xmas .xb.b1{left:5%;height:84px}.xmas .xb.b3{right:6%;height:66px}
-  .xmas .xb i{transform:scale(.7);transform-origin:50% 0}
-  .xmas .xmsg{top:96px}
-  .xmas .gbtn::after{left:10%}
-  .xmas .gbar::before{left:2px;top:-14px}
-  .xmas .gbtn{background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%) -150% 0/250% 100% no-repeat,
+  .x4w .xg{height:28px;background-size:130px 28px}
+  .x4w .xg::before,.x4w .xg::after{background-size:130px 28px}
+  .x4w .xb.b2{display:none}
+  .x4w .xb.b1{left:5%;height:84px}.x4w .xb.b3{right:6%;height:66px}
+  .x4w .xb i{transform:scale(.7);transform-origin:50% 0}
+  .x4w .xmsg{top:96px}
+  .x4w .gbtn::after{left:10%}
+  .x4w .gbar::before{left:2px;top:-14px}
+  .x4w .gbtn{background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%) -150% 0/250% 100% no-repeat,
              linear-gradient(90deg,transparent 8%,#8a2b3a 8%,#a73548 10%,#8a2b3a 12%,transparent 12%),
              linear-gradient(180deg,#ffe2a0,#e8b04a 55%,#b07a26)!important}
 }
 
 /* ---------- people who prefer less motion get a still version ---------- */
 @media(prefers-reduced-motion:reduce){
-  .xmas .xg::before,.xmas .xg::after,.xmas .xb,.xmas nav .nbk,.xmas .gbtn,.xmas #sbtn,.xmas .bkpop .btn,.xmas .bk .btn,.xmas .rsv-row .btn{animation:none!important}
-  .xmas .xsnow{display:none}
+  .x4w .xg::before,.x4w .xg::after,.x4w .xb,.x4w nav .nbk,.x4w .gbtn,.x4w #sbtn,.x4w .bkpop .btn,.x4w .bk .btn,.x4w .rsv-row .btn{animation:none!important}
+  .x4w .xsnow{display:none}
 }
