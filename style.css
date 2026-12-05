@@ -694,3 +694,12 @@ footer .logo{font-family:'Bodoni Moda',Georgia,serif;font-weight:700;font-style:
 
 .concept .dress{margin:44px 0 26px;padding-top:36px;border-top:1px solid rgba(201,164,92,.45)}
 .concept .dress b{font-weight:500;color:#8e6b2f}
+
+/* 4W round logo image in the nav and footer */
+nav a.logo.logo-img{display:inline-flex;align-items:center;padding:0;line-height:0}
+nav a.logo.logo-img::after{display:none}
+nav a.logo.logo-img img{width:64px;height:64px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45));transition:transform .3s}
+nav a.logo.logo-img:hover img{transform:scale(1.05)}
+footer .logo.logo-img{line-height:0}
+footer .logo.logo-img img{width:72px;height:72px;display:block}
+@media(max-width:860px){nav a.logo.logo-img img{width:50px;height:50px}}
