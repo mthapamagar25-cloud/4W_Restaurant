@@ -5,7 +5,7 @@
 <meta name="description" content="4W Restaurant, also known as 4W Lounge — dry-aged steaks and exceptional seafood at 1a Selsdon Road, South Croydon, CR2 6PU.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <link rel="stylesheet" href="booking.css?v=1">
 <link rel="stylesheet" href="christmas.css?v=2">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -56,14 +56,14 @@
 <p class="note">Please advise our team of allergies or dietary requirements before ordering. We cannot guarantee an allergen-free kitchen. Steak weights are approximate, before cooking. A discretionary 10% service charge will be added to your bill.</p>
 </section>
  
-<section class="band" id="steaks"><h2>The Butcher’s Selection</h2>
+<section class="band lux" id="steaks"><p class="kick">From the grill</p><h2>The Butcher’s Selection</h2>
 <p class="lead">Chargrilled · Selected cuts · Prepared to order. Choose your garnish from the sides.</p>
-<div class="gp" id="cuts"></div>
-<div class="gp" style="grid-template-columns:1fr 1fr"><div><b>Sides · £6.95</b><span>Triple-cooked chips · Truffle Parmesan mash · Creamed spinach · Tenderstem broccoli</span></div><div><b>Steak sauces · £4.50</b><span>Béarnaise · Peppercorn · Red wine jus · Blue cheese</span></div></div>
+<div class="gp cuts" id="cuts"></div>
+<div class="gp extras"><div><b>Sides <em>£6.95</em></b><ul><li>Triple-cooked chips</li><li>Truffle Parmesan mash</li><li>Creamed spinach</li><li>Tenderstem broccoli</li></ul></div><div><b>Steak sauces <em>£4.50</em></b><ul><li>Béarnaise</li><li>Peppercorn</li><li>Red wine jus</li><li>Blue cheese</li></ul></div></div>
 <a class="btn" href="#book">Book your table</a></section>
  
 <section class="bk" id="book"><div>
-<h2>Book your table</h2>
+<p class="kick">Reserve</p><h2>Book your table</h2>
 <p class="lead">Pick a date and party size, choose an arrival time and book your table in seconds.</p>
 <div class="grid">
 <div>
@@ -95,9 +95,12 @@
 <div class="ok" id="ok" aria-live="polite"><h3 id="okh">Thank you</h3><p id="okp"></p><dl id="det"></dl><button class="btn ghost" style="margin-top:10px" onclick="location.reload()">Make another booking</button></div>
 </div></div></div></section>
  
-<section class="band" id="find"><h2>Find us</h2>
+<section class="band lux" id="find"><p class="kick">Visit us</p><h2>Find us</h2>
 <p class="lead">1a Selsdon Road, South Croydon, CR2 6PU</p>
-<div class="gp" style="grid-template-columns:1fr 1fr"><div><b>Address</b><span>4W<br>1a Selsdon Road<br>South Croydon<br>CR2 6PU</span></div><div><b>Reservations</b><span>Book online using the form above and you will receive a confirmation email. Groups of 9 or more are confirmed by our team.</span></div></div>
+<div class="findgrid">
+<div class="gp fcards"><div><i class="fic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></i><b>Address</b><span>4W<br>1a Selsdon Road<br>South Croydon<br>CR2 6PU</span></div><div><i class="fic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><b>Reservations</b><span>Book online using the form above and you will receive a confirmation email. Groups of 9 or more are confirmed by our team.</span></div></div>
+<div class="fmap"><iframe title="Map showing 4W at 1a Selsdon Road, South Croydon" src="https://www.google.com/maps?q=1a+Selsdon+Road,+South+Croydon+CR2+6PU&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</div>
 <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=1a+Selsdon+Road+South+Croydon+CR2+6PU" target="_blank" rel="noopener">Get directions</a></section>
  
 <footer><div><span class="logo logo-img"><img src="images/4w-logo-112.png" alt="4W" width="72" height="72" loading="lazy"></span><span class="tri ft" aria-hidden="true"></span>Dry-aged steaks. Exceptional seafood.</div><div><h5>Visit</h5><a href="#book">Book a table</a><a href="#gallery">Gallery</a><address><a href="https://www.google.com/maps/search/?api=1&amp;query=1a+Selsdon+Road+South+Croydon+CR2+6PU" target="_blank" rel="noopener">1a Selsdon Road, South Croydon, CR2 6PU</a></address></div><div><h5>Menus</h5><a href="#menus" onclick="openMenu('ac')">À la carte</a><a href="#menus" onclick="openMenu('st')">The Butcher’s Selection</a><a href="#menus" onclick="openMenu('sf')">Raw bar &amp; seafood</a><a href="#menus" onclick="openMenu('ds')">Desserts, coffee &amp; tea</a><a href="#menus" onclick="openMenu('kd')">Kids’ menu</a></div></footer>
