@@ -798,3 +798,21 @@ a.cl{display:flex!important;align-items:center;gap:10px}
 .ci{flex:0 0 auto;width:20px;height:20px;fill:none;stroke:#e08a50;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(224,138,80,.25))}
 .ci .dot{fill:#e08a50;stroke:none}
 a.cl:hover .ci{stroke:#f6c08f}
+/* Google review invitation with QR code, above the footer */
+.review{padding:90px 6vw;background:radial-gradient(ellipse at 50% 0%,rgba(224,138,80,.14),transparent 60%),#12261d;border-top:1px solid var(--line)}
+.rv-card{max-width:1000px;margin:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;padding:44px 48px;border-radius:20px;border:1px solid rgba(224,138,80,.45);background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(0,0,0,.18));box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 6px rgba(18,38,29,.6),inset 0 0 0 7px rgba(224,138,80,.18)}
+.rv-text h2{margin:.1em 0 .2em}
+.rv-text .kick{color:#e08a50}
+.rv-stars{font-size:26px;letter-spacing:.25em;margin:0 0 14px;background:linear-gradient(180deg,#f6c08f,#e08a50 55%,#a9521f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv-text .lead{margin:0 0 24px;max-width:46ch}
+.rv-qr{margin:0;justify-self:center;text-align:center}
+.rv-qr img{display:block;width:220px;height:220px;padding:14px;background:#fff;border-radius:16px;box-shadow:0 0 0 3px #e08a50,0 0 0 8px rgba(224,138,80,.18),0 18px 40px rgba(0,0,0,.45)}
+.rv-qr figcaption{margin-top:16px;font:italic 500 20px 'Cormorant Garamond',serif;color:#f6c08f}
+@media(max-width:860px){
+  .review{padding:64px max(18px,env(safe-area-inset-left)) 56px}
+  .rv-card{grid-template-columns:1fr;gap:30px;padding:32px 22px;text-align:center}
+  .rv-text .lead{margin-left:auto;margin-right:auto}
+  .rv-text .btn{display:block;width:100%;padding:15px 20px;font-size:16px}
+  .rv-qr img{width:180px;height:180px}
+  .rv-qr figcaption::after{content:" or tap the button above";}
+}
