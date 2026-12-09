@@ -19,7 +19,7 @@
   w.id = 'rsv'; w.className = 'rsv'; w.hidden = true;
   w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-labelledby', 'rsv-h');
   w.innerHTML = `
-  <div class="rsv-top"><span class="logo">4W</span><button type="button" class="rsv-x" aria-label="Close booking">×</button></div>
+  <div class="rsv-top"><span class="logo"><img src="images/4w-logo-112.png?v=4" alt="4W" width="48" height="48" style="display:block"></span><button type="button" class="rsv-x" aria-label="Close booking">×</button></div>
   <div class="rsv-in">
     <h2 id="rsv-h"><span class="rsv-ic" aria-hidden="true">🍴</span>Make a reservation</h2>
     <ol class="rsv-steps" aria-label="Booking steps"><li data-n="1">Date &amp; guests</li><li data-n="2">Time</li><li data-n="3">Your details</li></ol>
