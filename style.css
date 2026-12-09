@@ -792,3 +792,9 @@ footer{grid-template-columns:1.3fr 1fr 1fr 1fr}
   .stx h1{overflow-wrap:break-word}
 }
 @media(max-width:380px){.gp.fcards>div{padding-left:22px!important;padding-top:78px!important}}
+/* copper icons in front of phone, email and Instagram links */
+a.cl{display:flex!important;align-items:center;gap:10px}
+.mnav a.cl{justify-content:center}
+.ci{flex:0 0 auto;width:20px;height:20px;fill:none;stroke:#e08a50;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(224,138,80,.25))}
+.ci .dot{fill:#e08a50;stroke:none}
+a.cl:hover .ci{stroke:#f6c08f}
