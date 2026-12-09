@@ -1,5 +1,9 @@
 /* 4W – menus, booking and page behaviour */
-const IMG={fl:'images/tomahawk-flame.jpg',sm:'images/tomahawk-smoke.jpg',fi:'images/grill-fire.jpg',gr:'images/grill-flame.jpg'};
+/* photos of the restaurant (images/inside, each with a -sm copy for phones); the à la carte menu keeps the original grill photo */
+const IN=n=>'images/inside/'+n+'.jpg',SM=n=>'images/inside/'+n+'-sm.jpg';
+const IMG={fl:IN('dining-room'),fi:IN('autumn-lounge'),sm:IN('statue-lounge'),gr:IN('cocktail-bar'),ac:'images/grill-flame.jpg'};
+const PIC={st:SM('dining-arches'),sf:SM('red-lounge'),ds:SM('royal-booth'),kd:SM('mermaid-table')};
+const GAL=[['dining-room','The dining room'],['autumn-lounge','The autumn lounge'],['mermaid-table','Tables set for dinner'],['statue-lounge','The velvet lounge'],['cocktail-bar','The cocktail bar'],['dining-arches','Arches and wine wall'],['royal-booth','The royal booth'],['red-lounge','The red room']];
 /* ===== BOOKING SYSTEM: paste the web-app URL between the quotes ===== */
 const BOOKING_API='https://script.google.com/macros/s/AKfycbw5jSb4ZF1IFs9sSvEpdBhjyHKLEB6f-qnhulknNOsbyUZn3HlvBtv0JlPOl1HKCI9F/exec';
 const M={
@@ -14,9 +18,9 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const gbp=n=>'£'+Number(n).toFixed(2);
 /* main menus, compiled: each group lists every dish with its price */
 const G=[
- {k:'ac',n:'À la carte',m:['ac'],i:IMG.gr,t:'Starters, raw bar, steaks, fish, pasta, salads, sides and sauces. Every dish is priced.'},
- {k:'st',n:'Steaks',m:['st'],i:IMG.fi,t:'Six selected cuts, chargrilled and prepared to order, with sides and sauces.'},
- {k:'sf',n:'Raw bar & seafood',m:['sf'],i:IMG.sm,t:'Maldon rock oysters, king crab, lobster thermidor, tiger prawns and fish from the kitchen.'},
+ {k:'ac',n:'À la carte',m:['ac'],i:IMG.ac,t:'Starters, raw bar, steaks, fish, pasta, salads, sides and sauces. Every dish is priced.'},
+ {k:'st',n:'Steaks',m:['st'],i:PIC.st,t:'Six selected cuts, chargrilled and prepared to order, with sides and sauces.'},
+ {k:'sf',n:'Raw bar & seafood',m:['sf'],i:PIC.sf,t:'Maldon rock oysters, king crab, lobster thermidor, tiger prawns and fish from the kitchen.'},
  {k:'ds',n:'Desserts & coffee',m:['ds'],t:'Pistachio crème brûlée, lemon cheesecake, apple crumble and chocolate mousse, with coffee and tea.'},
  {k:'kd',n:'Kids’ menu',m:['kd'],t:'Kids’ steak, crispy chicken goujons and kids’ pasta, plus mac & cheese on the side.'}
 ];
@@ -60,7 +64,7 @@ function show(k){
 }
 tabs.innerHTML='';
 G.forEach(g=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.k=g.k;b.textContent=g.n;b.onclick=()=>show(g.k);tabs.append(b)});
-$('gal').innerHTML=[['fl','Tomahawk over the flames'],['fi','Tomahawk & fillet on the grill'],['sm','Rested and smoking'],['gr','Chargrilled to order']].map(([k,c])=>`<figure><img src="${IMG[k]}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+$('gal').innerHTML=GAL.map(([k,c],i)=>`<figure><img src="${SM(k)}" srcset="${SM(k)} 680w, ${IN(k)} 1280w" sizes="${i?'(max-width:860px) 78vw, 25vw':'(max-width:860px) 78vw, 50vw'}" data-full="${IN(k)}" alt="${c} at 4W" loading="lazy" decoding="async"><figcaption>${c}</figcaption></figure>`).join('');
 tabs.hidden=true;menu.hidden=true;
 $('mcards').innerHTML=G.map(g=>{const ps=g.m.map(id=>M[id]).filter(m=>m.a||m.f).map(m=>m.a||m.f);
  const nd=g.m.reduce((t,id)=>t+Object.values(M[id].s).reduce((a,x)=>a+x.length,0),0),ns=g.m.reduce((t,id)=>t+Object.keys(M[id].s).length,0);
@@ -207,7 +211,7 @@ async function go(e){e.preventDefault();const m=$('msg'),btn=$('sbtn');m.textCon
     let i = 0;
     const show = n => {
       i = (n + imgs.length) % imgs.length;
-      pic.src = imgs[i].currentSrc || imgs[i].src; pic.alt = imgs[i].alt || '';
+      pic.src = imgs[i].dataset.full || imgs[i].currentSrc || imgs[i].src; pic.alt = imgs[i].alt || '';
       count.textContent = `${i + 1} / ${imgs.length}`;
     };
     const open = n => { show(n); lb.classList.add('open'); document.body.style.overflow = 'hidden'; };
@@ -318,13 +322,13 @@ document.getElementById('cuts').innerHTML=M.st.s[Object.keys(M.st.s)[0]].map(d=>
 
  /* --- stacked full-width menu panels --- */
  const PANELS=[
-  {k:'ac',t:'À la Carte',s:'Starters, raw bar, steaks, fish, pasta and salads — the full 4W menu.',img:'gr',btn:'View Menu',green:1},
-  {k:'st',t:'The Butcher’s Selection',s:'Six cuts chargrilled to order · from £30.00',img:'fi',btn:'View Menu'},
-  {k:'sf',t:'Raw Bar & Seafood',s:'Maldon rock oysters, king crab, lobster thermidor and tiger prawns flambé.',img:'sm',btn:'View Menu',green:1},
-  {k:'ds',t:'Dessert, Coffee & Tea',s:'Pistachio crème brûlée, lemon cheesecake, apple crumble and chocolate mousse · £7.95',img:'fl',btn:'View Menu'},
-  {k:'kd',t:'Kids’ Menu',s:'Kids’ steak, crispy chicken goujons or kids’ pasta · from £7.95',img:'gr',btn:'View Menu',green:1}];
+  {k:'ac',t:'À la Carte',s:'Starters, raw bar, steaks, fish, pasta and salads — the full 4W menu.',img:'ac',btn:'View Menu',green:1},
+  {k:'st',t:'The Butcher’s Selection',s:'Six cuts chargrilled to order · from £30.00',pic:'st',btn:'View Menu'},
+  {k:'sf',t:'Raw Bar & Seafood',s:'Maldon rock oysters, king crab, lobster thermidor and tiger prawns flambé.',pic:'sf',btn:'View Menu',green:1},
+  {k:'ds',t:'Dessert, Coffee & Tea',s:'Pistachio crème brûlée, lemon cheesecake, apple crumble and chocolate mousse · £7.95',pic:'ds',btn:'View Menu'},
+  {k:'kd',t:'Kids’ Menu',s:'Kids’ steak, crispy chicken goujons or kids’ pasta · from £7.95',pic:'kd',btn:'View Menu',green:1}];
  const wrap=$('mpanels');
- wrap.innerHTML='<div class="phead"><p class="sk">Our menus</p><h2>Something for every table</h2></div>'+PANELS.map((p,i)=>`<article class="pn ${p.cls||''}" data-i="${i}"><div class="pbg"${p.img?` style="background-image:url(${IMG[p.img]})"`:''}></div>${p.cls==='xp'?'<div class="snow"></div>':''}<div class="ptx">${p.cls==='xp'?'<span class="xribbon"><b>★</b>Only on 25 December</span>':''}<h3>${p.t}</h3><p>${p.s}</p><button type="button" class="pill2${p.green?' g':''}">${p.btn}</button></div></article>`).join('');
+ wrap.innerHTML='<div class="phead"><p class="sk">Our menus</p><h2>Something for every table</h2></div>'+PANELS.map((p,i)=>`<article class="pn ${p.cls||''}" data-i="${i}"><div class="pbg"${p.img||p.pic?` style="background-image:url(${p.pic?PIC[p.pic]:IMG[p.img]})"`:''}></div>${p.cls==='xp'?'<div class="snow"></div>':''}<div class="ptx">${p.cls==='xp'?'<span class="xribbon"><b>★</b>Only on 25 December</span>':''}<h3>${p.t}</h3><p>${p.s}</p><button type="button" class="pill2${p.green?' g':''}">${p.btn}</button></div></article>`).join('');
  const xs=wrap.querySelector('.xp .snow');if(xs&&!RM){let h='';for(let i=0;i<28;i++)h+=`<i class="${i%6?'':'g'}" style="--x:${(Math.random()*100).toFixed(1)}%;--s:${(2+Math.random()*3.5).toFixed(1)}px;--o:${(.4+Math.random()*.5).toFixed(2)};--t:${(8+Math.random()*8).toFixed(1)}s;--d:-${(Math.random()*14).toFixed(1)}s;--w:${(Math.random()*60-30).toFixed(0)}px"></i>`;xs.innerHTML=h}
  wrap.querySelectorAll('.pn').forEach(el=>el.querySelector('.pill2').onclick=()=>openPage(PANELS[+el.dataset.i]));
 

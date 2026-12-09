@@ -733,7 +733,7 @@ footer .logo.logo-img img{width:72px;height:72px;display:block}
 .gp.extras li{font:400 14px Jost,sans-serif;color:#e9e1cc;padding:7px 14px;border-radius:30px;background:rgba(241,235,221,.06);border:1px solid rgba(241,235,221,.14)}
 
 /* booking invitation */
-.bk.bk-cta{position:relative;isolation:isolate;padding:110px 6vw!important;background:linear-gradient(180deg,rgba(9,20,15,.82),rgba(9,20,15,.9)),url(images/grill-flame.jpg) center/cover!important;border-block:1px solid rgba(232,176,74,.28)}
+.bk.bk-cta{position:relative;isolation:isolate;padding:110px 6vw!important;background:linear-gradient(180deg,rgba(9,20,15,.82),rgba(9,20,15,.9)),url(images/inside/dining-room-sm.jpg) center/cover!important;border-block:1px solid rgba(232,176,74,.28)}
 .bk.bk-cta>div{max-width:720px!important;padding:56px 40px 50px;border-radius:22px;text-align:center;position:relative;
   background:linear-gradient(160deg,rgba(18,38,29,.88),rgba(10,22,17,.92)) padding-box,linear-gradient(140deg,#ffe2a0,rgba(232,176,74,.2) 45%,#e8b04a) border-box;border:1px solid transparent;
   box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 60px rgba(232,176,74,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -767,3 +767,28 @@ footer .logo.logo-img img{width:72px;height:72px;display:block}
   .bk.bk-cta>div{padding:44px 22px 38px}
 }
 @media(prefers-reduced-motion:reduce){.gp.cuts>div,.gp.extras>div,.gp.fcards>div{transition:none}}
+
+/* ===== Dec 2026: restaurant photos, contact details, phone comfort ===== */
+html{-webkit-tap-highlight-color:rgba(232,176,74,.18)}
+img{max-width:100%}
+.gal figure:nth-child(6){grid-column:span 2}
+.gal img{object-position:center 45%}
+footer{grid-template-columns:1.3fr 1fr 1fr 1fr}
+.clist a{display:block;padding:3px 0;color:#f1ebdd;text-decoration:none;overflow-wrap:anywhere}
+.clist a:hover{color:var(--brass)}
+.sdots button{position:relative}
+.sdots button::before{content:"";position:absolute;inset:-12px}
+@media(max-width:860px){
+  footer{grid-template-columns:1fr;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+  footer a{padding:9px 0;min-height:40px;line-height:1.4}
+  footer address a{padding:9px 0}
+  .clist a{padding:10px 0;font-size:17px;min-height:44px}
+  .mnav a:nth-last-child(-n+3){font:300 16px/1.4 Jost,sans-serif;color:var(--cream,#efe6d2);padding:14px 4px;text-align:center}
+  .gal figure{flex:0 0 80%;height:auto;aspect-ratio:3/4;max-height:70svh}
+  .gal figcaption{font-size:19px;padding:30px 14px 10px}
+  .gp.fcards>div{padding-left:76px!important;padding-right:18px!important}
+  .fic{left:18px}
+  section{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+  .stx h1{overflow-wrap:break-word}
+}
+@media(max-width:380px){.gp.fcards>div{padding-left:22px!important;padding-top:78px!important}}
