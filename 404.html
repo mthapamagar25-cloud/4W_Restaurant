@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>4W Lounge</title>
+<meta name="robots" content="noindex">
+<script>
+// Links like /%23book (where "#" was encoded by Instagram etc.) go to the matching section; anything else goes home.
+(function(){
+  var p = location.pathname, t = "/";
+  try { p = decodeURIComponent(p); } catch(e) {}
+  var i = p.indexOf("#");
+  if (i > -1) t = "/#" + p.slice(i + 1).replace(/[^\w-]/g, "");
+  else if (/^\/book\/?$/i.test(p)) t = "/#book";
+  location.replace(t);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
+</head><body>
+<p><a href="/">Go to the 4W homepage</a></p>
+</body></html>
