@@ -726,7 +726,7 @@ footer .logo.logo-img img{width:72px;height:72px;display:block}
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30'%3E%3Cpath d='M13 1c1 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 5 3 5-1-6 1-10 2-14z' fill='none' stroke='%23e8b04a' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat center/contain}
 
 /* sides and sauces */
-.gp.extras{grid-template-columns:1fr 1fr!important;gap:20px;max-width:1080px}
+.gp.extras{grid-template-columns:repeat(3,1fr)!important;gap:20px;max-width:1080px}
 .gp.extras b{display:flex!important;align-items:baseline;justify-content:space-between;gap:12px;font:500 28px 'Cormorant Garamond',serif!important;color:#f6efdf!important;font-style:normal!important;margin-bottom:14px!important}
 .gp.extras b em{font:600 26px 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;font-style:normal;color:#e8b04a}
 .gp.extras ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
