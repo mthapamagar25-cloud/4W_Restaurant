@@ -328,7 +328,7 @@ document.getElementById('cuts').innerHTML=M.st.s[Object.keys(M.st.s)[0]].map(d=>
  const PANELS=[
   {k:'ac',t:'À la Carte',s:'Starters, seafood, steaks, pasta and salads — the full 4W menu.',img:'ac',btn:'View Menu',green:1},
   {k:'st',t:'The Butcher’s Selection',s:'Six cuts chargrilled to order · from £30.00',pic:'st',btn:'View Menu'},
-  {k:'sf',t:'Seafood',s:'Lobster thermidor, tiger prawns flambé, grilled octopus, salmon and sea bass.',pic:'sf',btn:'View Menu',green:1},
+  {k:'sf',t:'Seafood',s:'Lobster thermidor, tiger prawns flambé, grilled octopus, salmon, sea bass and king scallops.',pic:'sf',btn:'View Menu',green:1},
   {k:'lu',t:'Lunch Set Menu',s:'Monday to Sunday, 12:00 – 17:00 · 2 courses £24.95 · 3 courses £29.95',pic:'lu',btn:'View Menu'},
   {k:'sr',t:'Sunday Roast',s:'Every Sunday · roast beef, chicken or lamb · 2 courses £26.95 · 3 courses £31.95',pic:'sr',btn:'View Menu',green:1},
   {k:'ds',t:'Dessert, Coffee & Tea',s:'Pistachio crème brûlée, lemon cheesecake, apple crumble and chocolate mousse · £7.95',pic:'ds',btn:'View Menu',green:1},
