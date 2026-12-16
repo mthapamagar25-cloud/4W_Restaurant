@@ -816,3 +816,38 @@ a.cl:hover .ci{stroke:#f6c08f}
   .rv-qr img{width:180px;height:180px}
   .rv-qr figcaption::after{content:" or tap the button above";}
 }
+
+/* ===== Christmas menu: special festive dressing ===== */
+.pn.xp .pbg{background-position:center 38%!important;background-size:cover!important}
+.pn.xp .pbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,10,10,.55),rgba(40,12,16,.45) 45%,rgba(25,8,10,.8)),radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(20,6,8,.55))}
+.pn.xp h3{color:#f6e6c4;text-shadow:0 0 24px rgba(233,207,140,.55),0 2px 10px rgba(0,0,0,.6)}
+.pn.xp p{text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.pn.xp .pill2{background:linear-gradient(135deg,#e9cf8c,#c9a45c);color:#3a1a16;box-shadow:0 0 0 2px rgba(233,207,140,.35),0 10px 30px rgba(201,164,92,.35)}
+#menu.xmas-on .mhero img{object-position:center 30%;border-color:#c9a45c;outline-color:rgba(200,32,47,.55);box-shadow:0 0 40px rgba(233,207,140,.25)}
+#menu.xmas-on .mhero h3{color:#f3d68f;text-shadow:0 0 22px rgba(233,207,140,.45)}
+#menu.xmas-on .carte{overflow:hidden;border:1px solid #c9a45c;background:radial-gradient(ellipse at 50% 0%,rgba(233,207,140,.18),transparent 55%),radial-gradient(circle at 0% 100%,rgba(138,43,58,.55),transparent 55%),radial-gradient(circle at 100% 100%,rgba(92,22,33,.6),transparent 55%),linear-gradient(180deg,#3a1418,#24100f);box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 6px rgba(138,43,58,.35),0 0 50px rgba(233,207,140,.15);padding-top:clamp(56px,7vw,80px)}
+#menu.xmas-on .carte::before{border-color:rgba(233,207,140,.35);border-style:double;border-width:3px}
+#menu.xmas-on .carte>*{position:relative;z-index:1}
+#menu.xmas-on .xsnow{position:absolute;inset:0;z-index:0}
+.xlights{position:absolute!important;top:0;left:0;right:0;height:46px;display:flex;justify-content:space-around;align-items:flex-start;padding:0 18px;z-index:2!important;pointer-events:none;
+ background:radial-gradient(120% 60px at 50% -24px,transparent 46px,rgba(233,207,140,.75) 47px,rgba(233,207,140,.75) 48px,transparent 49px) 0 0/9.09% 46px repeat-x}
+.xlights i{width:9px;height:14px;border-radius:50% 50% 45% 45%;margin-top:13px;background:#e9cf8c;box-shadow:0 0 10px 3px rgba(233,207,140,.8);animation:xbulb 1.8s ease-in-out infinite;animation-delay:var(--d)}
+.xlights i:nth-child(3n+1){background:#e2343f;box-shadow:0 0 10px 3px rgba(226,52,63,.75)}
+.xlights i:nth-child(3n+2){background:#3fae5a;box-shadow:0 0 10px 3px rgba(63,174,90,.7)}
+.xlights i:nth-child(even){margin-top:20px}
+@keyframes xbulb{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.45;filter:brightness(.7)}}
+.xholly{position:absolute!important;width:clamp(46px,6vw,70px);z-index:2!important;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.xholly svg{display:block;width:100%}
+.xholly.tl{top:28px;left:10px;transform:rotate(-20deg)}.xholly.tr{top:28px;right:10px;transform:scaleX(-1) rotate(-20deg)}
+.xholly.bl{bottom:8px;left:10px;transform:rotate(200deg) scaleX(-1)}.xholly.br{bottom:8px;right:10px;transform:rotate(160deg)}
+.xgreet{font:italic 500 clamp(18px,2.4vw,24px) 'Cormorant Garamond',serif;color:#e9cf8c;letter-spacing:.06em;margin:0 0 6px!important;max-width:none!important}
+#menu.xmas-on .mh2 h3{color:#f6e6c4;text-shadow:0 0 26px rgba(233,207,140,.5)}
+#menu.xmas-on .mh2 .price{color:#f3d68f}
+#menu.xmas-on .sec{border-color:rgba(233,207,140,.55)!important;background:rgba(20,6,8,.35)!important}
+#menu.xmas-on .sh .st{color:#f3d68f}
+#menu.xmas-on .sh .st::before{content:"❄ ";color:#e9cf8c;font-style:normal}
+#menu.xmas-on .dish b .dots{border-bottom-color:rgba(226,52,63,.45)}
+#menu.xmas-on .dish em{color:#f3d68f}
+#menu.xmas-on .note{color:#d9c9a8}
+@media(prefers-reduced-motion:reduce){.xlights i{animation:none}.xsnow{display:none}}
+@media(max-width:520px){.xholly.bl,.xholly.br{display:none}.xlights i:nth-child(n+14){display:none}}

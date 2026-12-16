@@ -2,7 +2,8 @@
 /* photos of the restaurant (images/inside, each with a -sm copy for phones); the à la carte menu keeps the original grill photo */
 const IN=n=>'images/inside/'+n+'.jpg',SM=n=>'images/inside/'+n+'-sm.jpg';
 const IMG={fl:IN('dining-room'),fi:IN('autumn-lounge'),sm:IN('statue-lounge'),gr:IN('cocktail-bar'),ac:'images/grill-flame.jpg'};
-const PIC={st:SM('dining-arches'),sf:SM('red-lounge'),lu:SM('dining-room'),sr:SM('autumn-lounge'),ds:SM('royal-booth'),kd:SM('mermaid-table')};
+const XMIMG='images/christmas-tree.jpg';
+const PIC={xm:XMIMG,st:SM('dining-arches'),sf:SM('red-lounge'),lu:SM('dining-room'),sr:SM('autumn-lounge'),ds:SM('royal-booth'),kd:SM('mermaid-table')};
 const GAL=[['dining-room','The dining room'],['autumn-lounge','The autumn lounge'],['mermaid-table','Tables set for dinner'],['statue-lounge','The velvet lounge'],['cocktail-bar','The cocktail bar'],['dining-arches','Arches and wine wall'],['royal-booth','The royal booth'],['red-lounge','The red room']];
 /* ===== BOOKING SYSTEM: paste the web-app URL between the quotes ===== */
 const BOOKING_API='https://script.google.com/macros/s/AKfycbw5jSb4ZF1IFs9sSvEpdBhjyHKLEB6f-qnhulknNOsbyUZn3HlvBtv0JlPOl1HKCI9F/exec';
@@ -21,7 +22,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const gbp=n=>'£'+Number(n).toFixed(2);
 /* main menus, compiled: each group lists every dish with its price */
 const G=[
- {k:'xm',n:'Christmas menu',m:['xm'],t:'Festive dining: three courses for £95.99 per person, from chestnut velouté to roast turkey and Christmas pudding.'},
+ {k:'xm',n:'Christmas menu',m:['xm'],i:XMIMG,t:'Festive dining: three courses for £95.99 per person, from chestnut velouté to roast turkey and Christmas pudding.'},
  {k:'ac',n:'À la carte',m:['ac'],i:IMG.ac,t:'Starters, seafood, steaks, kitchen dishes, pasta, salads, sides, sauces and kids’ dishes. Every dish is priced.'},
  {k:'st',n:'Steaks',m:['st'],i:PIC.st,t:'Six cuts chargrilled to order, surf & turf, sides and sauces.'},
  {k:'sf',n:'Seafood',m:['sf'],i:PIC.sf,t:'Lobster thermidor, tiger prawns flambé, grilled octopus, salmon, sea bass and king scallops.'},
@@ -67,6 +68,16 @@ function show(k){
  if(g.m.length>1)h+='<div class="chips">'+g.m.map(id=>`<button type="button" onclick="document.getElementById('mn-${id}').scrollIntoView({behavior:'smooth'})">${esc(M[id].n)}</button>`).join('')+'</div>';
  h+=g.m.map(id=>`<article class="carte" id="mn-${id}">${head(M[id])}<p class="hint">Tap a section to see its dishes</p>${body(id,M[id])}</article>`).join('');
  menu.innerHTML=h;
+ menu.classList.toggle('xmas-on',g.k==='xm');
+ if(g.k==='xm')xmasDress(menu);
+}
+/* Christmas menu: lights garland, holly corners, snowfall and a greeting */
+function xmasDress(root){
+ const c=root.querySelector('.carte');if(!c)return;
+ const holly='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M30 34c-6-2-10-8-9-15 4 2 7 1 9-2 1 5 5 7 9 6-1 6-4 10-9 11z" fill="#2f6b3a"/><path d="M34 34c4-5 11-7 17-4-3 3-3 6-1 9-5 0-8 3-8 7-5-3-8-7-8-12z" fill="#24582f"/><circle cx="30" cy="37" r="4" fill="#c8202f"/><circle cx="37" cy="39" r="3.6" fill="#d52b3a"/><circle cx="33" cy="43" r="3.4" fill="#b51a28"/></svg>';
+ c.insertAdjacentHTML('afterbegin','<div class="xlights" aria-hidden="true">'+Array.from({length:22},(_,i)=>`<i style="--d:${(i%5)*.35}s"></i>`).join('')+'</div><span class="xholly tl">'+holly+'</span><span class="xholly tr">'+holly+'</span><span class="xholly bl">'+holly+'</span><span class="xholly br">'+holly+'</span><div class="snow xsnow" aria-hidden="true"></div>');
+ const h=c.querySelector('.mh2');if(h)h.insertAdjacentHTML('afterbegin','<p class="xgreet">✦ Merry Christmas from 4W ✦</p>');
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let f='';for(let i=0;i<40;i++)f+=`<i class="${i%5?'':'g'}" style="--x:${(Math.random()*100).toFixed(1)}%;--s:${(2+Math.random()*3.5).toFixed(1)}px;--o:${(.35+Math.random()*.5).toFixed(2)};--t:${(9+Math.random()*9).toFixed(1)}s;--d:-${(Math.random()*16).toFixed(1)}s;--w:${(Math.random()*60-30).toFixed(0)}px"></i>`;c.querySelector('.xsnow').innerHTML=f}
 }
 tabs.innerHTML='';
 G.forEach(g=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.k=g.k;b.textContent=g.n;b.onclick=()=>show(g.k);tabs.append(b)});
@@ -328,7 +339,7 @@ document.getElementById('cuts').innerHTML=M.st.s[Object.keys(M.st.s)[0]].map(d=>
 
  /* --- stacked full-width menu panels --- */
  const PANELS=[
-  {k:'xm',t:'Christmas Menu',s:'Festive dining · three courses £95.99 per person · roast turkey, beef short ribs and Christmas pudding',cls:'xp',btn:'View Menu'},
+  {k:'xm',t:'Christmas Menu',s:'Festive dining · three courses £95.99 per person · roast turkey, beef short ribs and Christmas pudding',cls:'xp',pic:'xm',btn:'View Menu'},
   {k:'ac',t:'À la Carte',s:'Starters, seafood, steaks, pasta and salads — the full 4W menu.',img:'ac',btn:'View Menu',green:1},
   {k:'st',t:'The Butcher’s Selection',s:'Six cuts chargrilled to order · from £30.00',pic:'st',btn:'View Menu'},
   {k:'sf',t:'Seafood',s:'Lobster thermidor, tiger prawns flambé, grilled octopus, salmon, sea bass and king scallops.',pic:'sf',btn:'View Menu',green:1},
