@@ -1,0 +1,13 @@
+/* Pop-up ad for the ebook "The Physiology of Regret": slides in while scrolling */
+.bookpop{position:fixed;left:24px;bottom:24px;z-index:18;width:340px;display:flex;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--brass);border-radius:14px;background:rgba(12,30,23,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 44px rgba(0,0,0,.5);transform:translateY(140%);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s,visibility 0s .5s}
+.bookpop.show{transform:none;opacity:1;visibility:visible;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s,visibility 0s}
+.bookpop img{flex:none;width:64px;height:auto;aspect-ratio:5/8;object-fit:cover;border-radius:3px;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.bookpop .bp-t{flex:1;min-width:0}
+.bookpop .bp-k{font:500 11px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e8b04a;margin:0}
+.bookpop .bp-h{font:500 22px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--ink);margin:2px 0 4px}
+.bookpop .bp-s{font-size:13px;line-height:1.4;color:var(--mute);margin:0 0 10px}
+.bookpop .btn{padding:8px 16px;font-size:13px}
+.bookpop .bp-x{position:absolute;top:4px;right:6px;width:32px;height:32px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer}
+.bookpop .bp-x:hover{color:var(--ink)}
+@media(max-width:860px){.bookpop{left:10px;right:10px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.bookpop,.bookpop.show{transition:none}}
