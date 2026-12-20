@@ -1,0 +1,11 @@
+/* Small ad for the ebook "The Physiology of Regret", above the footer */
+.bookad{padding:0 6vw 80px;max-width:none;background:#12261d}
+.ba-card{max-width:760px;margin:auto;display:flex;gap:28px;align-items:center;padding:24px 28px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(0,0,0,.2))}
+.ba-card img{flex:none;width:96px;height:auto;aspect-ratio:5/8;object-fit:cover;border-radius:4px;box-shadow:0 12px 28px rgba(0,0,0,.5)}
+.ba-text{flex:1}
+.ba-text .kick{justify-content:flex-start;margin:0 0 4px!important}
+.ba-text .kick::after{display:none}
+.ba-text h3{font-size:clamp(26px,3.4vw,34px);margin:4px 0 6px}
+.ba-text p{font-size:15px;color:var(--mute);line-height:1.5;margin:0 0 14px}
+.ba-text .btn{padding:10px 22px;font-size:14px}
+@media(max-width:560px){.ba-card{flex-direction:column;text-align:center;gap:16px}.ba-text .kick{justify-content:center}.ba-text .kick::after{display:block}.ba-card img{width:110px}}
