@@ -7,7 +7,7 @@
   const book = $('book'), form = $('f');
   if (!book || !form || $('rsv')) return;
  
-  const HOURS = 'Sunday to Thursday 4pm – midnight · Friday and Saturday 4pm – 2am';
+  const HOURS = 'Sunday 12pm – midnight · Monday to Thursday 4pm – midnight · Friday and Saturday 4pm – 2am';
   const OCC = [
     { k: 'dinner', t: 'Table booking', s: 'Dinner at 4W. Steaks, seafood and the raw bar.', ic: '🍽' },
     { k: 'occasion', t: 'Special occasion', s: 'Birthday, anniversary or a night to remember. Tell us and we will make it special.', ic: '✦', note: 'Special occasion' },
