@@ -1,4 +1,4 @@
-/* 4W – Christmas decorations (goes with christmas.css). Shows from 25 November to 25 December; newyear.js takes over on the 26th. */
+/* 4W – Christmas decorations (goes with christmas.css). Shows from 25 November to 25 December. */
 (function(){
   var now=new Date(), m=now.getUTCMonth(), d=now.getUTCDate();
   var season=(m===10&&d>=25)||(m===11&&d<=25);

@@ -1,7 +1,7 @@
 /* 4W – menus, booking and page behaviour */
 /* photos of the restaurant (images/inside, each with a -sm copy for phones); the à la carte menu keeps the original grill photo */
 const IN=n=>'images/inside/'+n+'.jpg',SM=n=>'images/inside/'+n+'-sm.jpg';
-const IMG={fl:IN('dining-room'),fi:IN('autumn-lounge'),sm:IN('statue-lounge'),gr:IN('cocktail-bar'),ac:'images/grill-flame.jpg',ny:IN('cocktail-bar')};
+const IMG={fl:IN('dining-room'),fi:IN('autumn-lounge'),sm:IN('statue-lounge'),gr:IN('cocktail-bar'),ac:'images/grill-flame.jpg'};
 const HD=matchMedia('(min-width:861px)').matches?IN:SM;
 const PIC={ck:HD('olive-tree-lounge'),wn:HD('flower-lounge'),st:SM('dining-arches'),sf:SM('red-lounge'),lu:SM('dining-room'),sr:SM('autumn-lounge'),ds:SM('royal-booth'),kd:SM('mermaid-table')};
 const GAL=[['dining-room','The dining room'],['autumn-lounge','The autumn lounge'],['mermaid-table','Tables set for dinner'],['statue-lounge','The velvet lounge'],['cocktail-bar','The cocktail bar'],['dining-arches','Arches and wine wall'],['royal-booth','The royal booth'],['red-lounge','The red room']];
