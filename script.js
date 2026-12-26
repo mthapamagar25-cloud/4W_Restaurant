@@ -1,7 +1,7 @@
 /* 4W – menus, booking and page behaviour */
 /* photos of the restaurant (images/inside, each with a -sm copy for phones); the à la carte menu keeps the original grill photo */
 const IN=n=>'images/inside/'+n+'.jpg',SM=n=>'images/inside/'+n+'-sm.jpg';
-const IMG={fl:IN('dining-room'),fi:IN('autumn-lounge'),sm:IN('statue-lounge'),gr:IN('cocktail-bar'),ac:'images/grill-flame.jpg'};
+const IMG={fl:IN('dining-room'),fi:IN('autumn-lounge'),sm:IN('statue-lounge'),gr:IN('cocktail-bar'),ac:'images/grill-flame.jpg',ny:IN('cocktail-bar')};
 const XMIMG='images/christmas-tree.jpg';
 const PIC={xm:XMIMG,st:SM('dining-arches'),sf:SM('red-lounge'),lu:SM('dining-room'),sr:SM('autumn-lounge'),ds:SM('royal-booth'),kd:SM('mermaid-table')};
 const GAL=[['dining-room','The dining room'],['autumn-lounge','The autumn lounge'],['mermaid-table','Tables set for dinner'],['statue-lounge','The velvet lounge'],['cocktail-bar','The cocktail bar'],['dining-arches','Arches and wine wall'],['royal-booth','The royal booth'],['red-lounge','The red room']];
@@ -31,6 +31,9 @@ const G=[
  {k:'ds',n:'Desserts & coffee',m:['ds'],t:'Pistachio crème brûlée, lemon cheesecake, apple crumble and chocolate mousse, with coffee and tea.'},
  {k:'kd',n:'Kids’ menu',m:['kd'],t:'Kids’ steak, crispy chicken goujons and kids’ pasta, plus mac & cheese on the side.'}
 ];
+/* New Year theme (newyear.js): the Christmas menu moves from first place to last */
+const NEWYEAR=document.documentElement.classList.contains('ny4w');
+if(NEWYEAR){G.push(G.shift());const a=document.querySelector('footer a[onclick*="\'xm\'"]');a&&a.parentElement.append(a)}
 function price(k,m,sec,d){
  if(d[3])return `<em>${d[3]}</em>`;
  const sp=(sec.match(/£\d+(\.\d+)?/)||[])[0];
@@ -347,6 +350,7 @@ document.getElementById('cuts').innerHTML=M.st.s[Object.keys(M.st.s)[0]].map(d=>
   {k:'sr',t:'Sunday Roast',s:'Every Sunday · roast beef, chicken or lamb · 2 courses £26.95 · 3 courses £31.95',pic:'sr',btn:'View Menu',green:1},
   {k:'ds',t:'Dessert, Coffee & Tea',s:'Pistachio crème brûlée, lemon cheesecake, apple crumble and chocolate mousse · £7.95',pic:'ds',btn:'View Menu',green:1},
   {k:'kd',t:'Kids’ Menu',s:'Kids’ steak, crispy chicken goujons or kids’ pasta · from £7.95',pic:'kd',btn:'View Menu'}];
+ if(NEWYEAR)PANELS.push(PANELS.shift());
  const wrap=$('mpanels');
  wrap.innerHTML='<div class="phead"><p class="sk">Our menus</p><h2>Something for every table</h2></div>'+PANELS.map((p,i)=>`<article class="pn ${p.cls||''}" data-i="${i}"><div class="pbg"${p.img||p.pic?` style="background-image:url(${p.pic?PIC[p.pic]:IMG[p.img]})"`:''}></div>${p.cls==='xp'?'<div class="snow"></div>':''}<div class="ptx">${p.cls==='xp'?'<span class="xribbon"><b>★</b>Festive season</span>':''}<h3>${p.t}</h3><p>${p.s}</p><button type="button" class="pill2${p.green?' g':''}">${p.btn}</button></div></article>`).join('');
  const xs=wrap.querySelector('.xp .snow');if(xs&&!RM){let h='';for(let i=0;i<28;i++)h+=`<i class="${i%6?'':'g'}" style="--x:${(Math.random()*100).toFixed(1)}%;--s:${(2+Math.random()*3.5).toFixed(1)}px;--o:${(.4+Math.random()*.5).toFixed(2)};--t:${(8+Math.random()*8).toFixed(1)}s;--d:-${(Math.random()*14).toFixed(1)}s;--w:${(Math.random()*60-30).toFixed(0)}px"></i>`;xs.innerHTML=h}
