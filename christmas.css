@@ -1,5 +1,5 @@
 /* 4W – Christmas decorations. Remove after the season: delete this file, christmas.js and their 2 lines in index.html.
-   Everything is scoped to html.x4w, which christmas.js only adds until 6 January. */
+   Everything is scoped to html.x4w, which christmas.js only adds until 25 December. */
 
 /* ---------- gold garland under the top bar ---------- */
 .x4w .xg{position:absolute;left:0;right:0;top:100%;height:38px;pointer-events:none;z-index:1;

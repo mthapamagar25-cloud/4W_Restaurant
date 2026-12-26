@@ -1,0 +1,91 @@
+/* 4W – New Year theme: midnight blue, champagne and the copper of the logo.
+   Everything is scoped to html.ny4w, which newyear.js only adds from 26 December to 15 January. */
+
+.ny4w{
+  --night:#0a1022;--night2:#111a33;--night3:#1a2646;--champ:#f5e3bd;--gold2:#d9b871;
+  --bg:var(--night2);--bg2:var(--night);--olive:var(--night3);--olive2:var(--night2);
+  --gold:var(--gold2);--brass:#dcbc78;--cream:var(--champ);--mute:#b4b8c6;--line:rgba(220,188,120,.28);
+  --foil:linear-gradient(180deg,#fffaf0,#f5e3bd 42%,#d9b871 78%,#b98f4c);
+  --card:linear-gradient(160deg,rgba(30,43,78,.92),rgba(11,17,36,.96));
+  /* art deco fans, used very faintly */
+  --fans:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cg fill='none' stroke='%23dcbc78' stroke-width='.8'%3E%3Ccircle cx='40' cy='40' r='39'/%3E%3Ccircle cx='40' cy='40' r='29'/%3E%3Ccircle cx='40' cy='40' r='19'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- top bar and phone menu ---------- */
+.ny4w nav.bv-scrolled,.ny4w body.mpage nav{background:rgba(10,16,34,.95)!important;box-shadow:0 1px 0 rgba(220,188,120,.45),0 10px 30px rgba(0,0,0,.35)}
+.ny4w .mnav:not([hidden]){background:rgba(10,16,34,.98)}
+
+/* ---------- opening screen ---------- */
+.ny4w .hero.hs{background:var(--night)}
+.ny4w .sl::after{background:linear-gradient(180deg,rgba(10,16,34,.78),rgba(10,16,34,.42) 45%,rgba(10,16,34,.86))}
+.ny4w .ny-slide::after{background:radial-gradient(ellipse 60% 55% at 50% 48%,rgba(10,16,34,.62),transparent 75%),linear-gradient(180deg,rgba(10,16,34,.86),rgba(10,16,34,.62) 45%,rgba(10,16,34,.92))}
+.ny4w .ny-sky{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.ny4w .stx{padding-bottom:190px}
+.ny4w .ny-slide h1{margin-bottom:14px;line-height:1}
+.ny4w .ny-top{display:block;font:italic 400 clamp(30px,min(4.4vw,7vh),60px)/1.1 'Cormorant Garamond',serif;color:var(--champ)}
+.ny4w .ny-slide h1 b{display:block;font:400 clamp(110px,min(21vw,33vh),290px)/.95 'Bodoni Moda','Bodoni 72',Didot,serif;font-variant-numeric:lining-nums;letter-spacing:-.015em;
+  background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.ny4w .stx .sp{text-wrap:balance}
+.ny4w .pill i{color:var(--night)}
+
+/* countdown to midnight */
+.ny4w .ny-count{position:absolute;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:2;display:flex;justify-content:center;pointer-events:none;color:#fff;text-align:center}
+.ny4w .ny-count div{width:96px;padding:2px 0}
+.ny4w .ny-count div+div{border-left:1px solid rgba(220,188,120,.45)}
+.ny4w .ny-count b{display:block;font:500 38px/1 'Cormorant Garamond',serif;font-variant-numeric:lining-nums tabular-nums;color:var(--champ)}
+.ny4w .ny-count span{display:block;margin-top:6px;font:400 13px/1 Jost,sans-serif;color:#d5d7e0}
+
+/* ---------- concept: ivory page between two midnight ones ---------- */
+.ny4w .concept{background:#fbf7ee}
+.ny4w .concept h2,.ny4w .concept .ctag{color:#8a6a34!important}
+.ny4w .concept .facts>div{background:#fffdf8}
+
+/* ---------- menus ---------- */
+.ny4w .phead{position:relative;isolation:isolate}
+.ny4w .phead::before,.ny4w footer::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fans) center top/80px 40px;opacity:.11;pointer-events:none;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+.ny4w .pn::after{background:rgba(10,16,34,.62)}
+.ny4w .pn.in::after{background:rgba(10,16,34,.5)}
+.ny4w .pn.xp .pbg::after{background:rgba(10,16,34,.35)}
+.ny4w .pill2,.ny4w .pn.xp .pill2{background:var(--champ);color:var(--night);box-shadow:none}
+.ny4w .pill2.g{background:rgba(10,16,34,.55);color:var(--champ);box-shadow:inset 0 0 0 1px var(--gold2)}
+.ny4w .pill2:hover{box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.ny4w .pill2.g:hover{box-shadow:inset 0 0 0 1px var(--champ),0 8px 24px rgba(0,0,0,.35)}
+.ny4w body.mpage .tabs{background:var(--night)}
+
+/* ---------- steaks, booking, find us, reviews ---------- */
+.ny4w .band.lux{background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(220,188,120,.13),transparent 70%),linear-gradient(180deg,var(--night),var(--night2) 55%,var(--night))!important}
+.ny4w .gp.cuts>div,.ny4w .gp.extras>div,.ny4w .gp.fcards>div{background:var(--card) padding-box,linear-gradient(140deg,#f5e3bd,rgba(220,188,120,.22) 40%,rgba(220,188,120,.14) 60%,#d9b871) border-box!important}
+.ny4w .bk.bk-cta{background:linear-gradient(180deg,rgba(10,16,34,.84),rgba(10,16,34,.92)),url(images/inside/cocktail-bar-sm.jpg) center/cover!important}
+.ny4w .bk.bk-cta>div{background:linear-gradient(160deg,rgba(26,38,70,.92),rgba(10,16,34,.94)) padding-box,linear-gradient(140deg,#f5e3bd,rgba(220,188,120,.2) 45%,#d9b871) border-box}
+.ny4w .slotcard{background:var(--card)}
+.ny4w .fmap{background:var(--night)}
+.ny4w .review{max-width:none;background:radial-gradient(ellipse at 50% 0%,rgba(224,138,80,.13),transparent 60%),var(--night)}
+.ny4w .rv-card{box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 6px rgba(10,16,34,.6),inset 0 0 0 7px rgba(224,138,80,.18)}
+.ny4w footer{position:relative;isolation:isolate;background:none}
+.ny4w footer::before{left:calc(50% - 50vw);right:calc(50% - 50vw)}
+
+/* ---------- booking window and pop-ups ---------- */
+.ny4w .rsv{background:var(--night2)}
+.ny4w .rsv-top{background:var(--night)}
+.ny4w .bkpop:not([hidden]),.ny4w .bookpop{background:rgba(10,16,34,.97)}
+
+/* ---------- "Book a table" buttons in champagne foil ---------- */
+.ny4w nav .nbk,.ny4w .gbtn,.ny4w #sbtn,.ny4w .bkpop .btn,.ny4w .bk .btn:not(.ghost),.ny4w .rsv-row .btn{
+  color:var(--night)!important;font-weight:500;text-shadow:none;
+  background:linear-gradient(180deg,#fbf0d6,#ecd29a 55%,#d2ab62)!important;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.ny4w nav .nbk:hover,.ny4w .gbtn:hover,.ny4w #sbtn:hover,.ny4w .bkpop .btn:hover,.ny4w .bk .btn:not(.ghost):hover,.ny4w .rsv-row .btn:hover{background:linear-gradient(180deg,#fffaf0,#f5e3bd 55%,#dfbd78)!important}
+.ny4w .gbar{background:var(--night);box-shadow:0 0 0 1px rgba(220,188,120,.45),0 10px 30px rgba(0,0,0,.4)}
+.ny4w .gbtn{padding:6px 9px 7px;line-height:1.1}
+.ny4w .gbtn small{display:block;margin-top:2px;font:400 13px/1.1 Jost,sans-serif;letter-spacing:.02em}
+
+@media(max-width:860px){
+  .ny4w .ny-slide h1 b{font-size:clamp(104px,min(36vw,24vh),200px)}
+  .ny4w .stx{padding-bottom:230px}
+  .ny4w .stx .sp{max-width:290px}
+  .ny4w .ny-count{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
+  .ny4w .ny-count div{width:76px}
+  .ny4w .ny-count b{font-size:32px}
+}
+/* short screens (phones on their side, small laptops): the words need the room */
+@media(max-height:560px){.ny4w .ny-count{display:none}.ny4w .stx{padding:70px 28px 80px}}
+@media(min-width:861px) and (max-height:720px){.ny4w .ny-slide .sk{display:none}}
