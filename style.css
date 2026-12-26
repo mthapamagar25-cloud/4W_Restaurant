@@ -823,3 +823,6 @@ a.cl:hover .ci{stroke:#f6c08f}
 .pn.drk .pill2{text-shadow:none}
 .pn.wn .pbg{background-position:50% 60%}
 @media(max-width:860px){.pn.wn .pbg{background-position:85% 50%}}
+
+/* menu button on computers: the three lines had no size or spacing above 860px and showed as a small square */
+@media(min-width:861px){.burger{align-content:center;gap:5px;width:44px;height:44px;padding:0 10px;background:none;cursor:pointer}.burger span{display:block;border-radius:2px;transition:transform .25s,opacity .2s}.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}}

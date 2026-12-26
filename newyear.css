@@ -70,6 +70,38 @@
 .ny4w .gbtn{padding:6px 9px 7px;line-height:1.1}
 .ny4w .gbtn small{display:block;margin-top:2px;font:400 13px/1.1 Jost,sans-serif;letter-spacing:.02em}
 
+/* ---------- logo: a crest of gold rays with twinkling stars ---------- */
+.ny4w nav a.logo.logo-img,.ny4w footer .logo.logo-img,.ny4w .rsv-top .logo{position:relative;isolation:isolate}
+.ny4w footer .logo.logo-img{width:max-content;margin:14px 0 18px 14px}
+.ny4w nav a.logo.logo-img::before,.ny4w nav a.logo.logo-img::after,.ny4w footer .logo.logo-img::before,.ny4w footer .logo.logo-img::after,.ny4w .rsv-top .logo::before{
+  content:"";display:block;position:absolute;left:50%;top:50%;width:136%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.ny4w nav a.logo.logo-img::before,.ny4w footer .logo.logo-img::before,.ny4w .rsv-top .logo::before{z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg stroke='%23ecd29a' stroke-width='1.1' stroke-linecap='round' fill='none'%3E%3Cpath d='M21.0 78.2L5.6 85.4M18.7 72.0L11.0 74.2M17.3 65.5L5.4 67.0M17.0 58.8L0.0 58.4M17.7 52.2L9.8 50.8M19.4 45.8L8.1 41.9M22.1 39.8L7.1 31.8M25.6 34.2L19.2 29.4M30.0 29.2L21.6 20.6M35.1 24.9L25.3 11.1M40.8 21.5L37.2 14.4M46.9 19.0L43.3 7.6M53.4 17.5L50.8 0.7M60.0 17.0L60.0 9.0M66.6 17.5L68.5 5.7M73.1 19.0L78.2 2.8M79.2 21.5L82.8 14.4M84.9 24.9L91.8 15.2M90.0 29.2L101.9 17.0M94.4 34.2L100.8 29.4M97.9 39.8L108.5 34.1M100.6 45.8L116.7 40.2M102.3 52.2L110.2 50.8M103.0 58.8L115.0 58.5M102.7 65.5L119.5 67.6M101.3 72.0L109.0 74.2M99.0 78.2L109.8 83.2'/%3E%3C/g%3E%3Cg fill='%23fff3d2'%3E%3Ccircle cx='7.4' cy='84.5' r='1.5'/%3E%3Ccircle cx='2.0' cy='58.4' r='1.5'/%3E%3Ccircle cx='8.8' cy='32.7' r='1.5'/%3E%3Ccircle cx='26.4' cy='12.7' r='1.5'/%3E%3Ccircle cx='51.1' cy='2.7' r='1.5'/%3E%3Ccircle cx='77.6' cy='4.7' r='1.5'/%3E%3Ccircle cx='100.5' cy='18.4' r='1.5'/%3E%3Ccircle cx='114.8' cy='40.9' r='1.5'/%3E%3Ccircle cx='117.5' cy='67.4' r='1.5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat,radial-gradient(circle,rgba(245,227,189,.2),transparent 62%)}
+.ny4w nav a.logo.logo-img::after,.ny4w footer .logo.logo-img::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath fill='%23fff3d2' d='M18 19L19.4 26.6L27 28L19.4 29.4L18 37L16.6 29.4L9 28L16.6 26.6zM102 17L103.1 22.9L109 24L103.1 25.1L102 31L100.9 25.1L95 24L100.9 22.9zM108 76L109.3 82.7L116 84L109.3 85.3L108 92L106.7 85.3L100 84L106.7 82.7zM12 81L12.8 85.2L17 86L12.8 86.8L12 91L11.2 86.8L7 86L11.2 85.2z'/%3E%3C/svg%3E") center/contain no-repeat!important;animation:ny-twinkle 3.2s ease-in-out infinite}
+@keyframes ny-twinkle{50%{opacity:.25}}
+
+/* ---------- buttons: gold edge, a passing shine and a sparkle on the corner ---------- */
+.ny4w nav .nbk,.ny4w .gbtn,.ny4w #sbtn,.ny4w .bkpop .btn,.ny4w .bk .btn:not(.ghost),.ny4w .rsv-row .btn,.ny4w .rv-text .btn,.ny4w #find>.btn,.ny4w #steaks>.btn{
+  position:relative;overflow:visible;color:var(--night)!important;
+  background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.8) 50%,transparent 62%) -150% 0/250% 100% no-repeat,linear-gradient(180deg,#fbf0d6,#ecd29a 55%,#d2ab62)!important;
+  box-shadow:inset 0 0 0 1px #fff6df,inset 0 0 0 3px rgba(236,210,154,.9),inset 0 0 0 4px rgba(122,90,36,.55),0 6px 20px rgba(0,0,0,.28);animation:ny-shine 5s ease-in-out infinite}
+@keyframes ny-shine{0%,60%{background-position:-150% 0,0 0}100%{background-position:250% 0,0 0}}
+.ny4w nav .nbk::before,.ny4w #sbtn::before,.ny4w .bkpop .btn::before,.ny4w .bk .btn:not(.ghost)::before,.ny4w .rsv-row .btn::before,.ny4w .rv-text .btn::before,.ny4w #find>.btn::before,.ny4w #steaks>.btn::before,.ny4w .stx .pill::before,.ny4w .pill2::before{
+  content:"";position:absolute;right:-9px;top:-15px;width:32px;height:32px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23fff6df' stroke='%23b98f4c' stroke-width='.7' d='M17 9L19.2 20.8L31 23L19.2 25.2L17 37L14.8 25.2L3 23L14.8 20.8zM32 2L33.1 7.9L39 9L33.1 10.1L32 16L30.9 10.1L25 9L30.9 7.9zM34 25L34.6 28.4L38 29L34.6 29.6L34 33L33.4 29.6L30 29L33.4 28.4z'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;animation:ny-twinkle 2.8s ease-in-out infinite}
+/* the everyday hover sweep would spill out now that these buttons no longer clip */
+.ny4w .btn:not(.ghost)::after{display:none}
+
+/* the big booking bar: art deco fans at both ends */
+.ny4w .gbtn::before,.ny4w .gbtn::after{content:"";position:absolute;top:5px;bottom:5px;width:26px;pointer-events:none}
+.ny4w .gbtn::before{left:5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 48'%3E%3Cg fill='none' stroke='%237a5a24' stroke-width='1.1' transform=''%3E%3Cpath d='M0.0 16.0L0.0 2.0M4.0 17.1L11.0 4.9M6.9 20.0L19.1 13.0M8.0 24.0L22.0 24.0M6.9 28.0L19.1 35.0M4.0 30.9L11.0 43.1M0.0 32.0L0.0 46.0'/%3E%3Cpath d='M0 18a6 6 0 0 1 0 12M0 1a23 23 0 0 1 0 46'/%3E%3C/g%3E%3C/svg%3E") left center/contain no-repeat}
+.ny4w .gbtn::after{right:5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 48'%3E%3Cg fill='none' stroke='%237a5a24' stroke-width='1.1' transform='matrix(-1 0 0 1 26 0)'%3E%3Cpath d='M0.0 16.0L0.0 2.0M4.0 17.1L11.0 4.9M6.9 20.0L19.1 13.0M8.0 24.0L22.0 24.0M6.9 28.0L19.1 35.0M4.0 30.9L11.0 43.1M0.0 32.0L0.0 46.0'/%3E%3Cpath d='M0 18a6 6 0 0 1 0 12M0 1a23 23 0 0 1 0 46'/%3E%3C/g%3E%3C/svg%3E") right center/contain no-repeat}
+
+/* outlined buttons on photos */
+.ny4w .stx .pill,.ny4w .pill2{position:relative}
+.ny4w .stx .pill{border-color:var(--gold2);background:rgba(10,16,34,.45);box-shadow:0 0 0 4px rgba(10,16,34,.35),0 0 0 5px rgba(217,184,113,.45)}
+.ny4w .stx .pill i{background:linear-gradient(180deg,#fbf0d6,#d2ab62)}
+.ny4w .pill2:not(.g){background:linear-gradient(180deg,#fbf0d6,#ecd29a 55%,#d2ab62);box-shadow:inset 0 0 0 1px #fff6df,inset 0 0 0 3px rgba(236,210,154,.9),inset 0 0 0 4px rgba(122,90,36,.55)}
+.ny4w .pill2.g{box-shadow:inset 0 0 0 1px var(--gold2),0 0 0 3px rgba(10,16,34,.35),0 0 0 4px rgba(217,184,113,.45)}
+
 @media(max-width:860px){
   .ny4w .ny-slide h1 b{font-size:clamp(104px,min(36vw,24vh),200px)}
   .ny4w .stx .sp{max-width:290px}
