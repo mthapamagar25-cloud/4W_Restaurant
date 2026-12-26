@@ -23,35 +23,18 @@
 
     slides.querySelectorAll('.sl.on').forEach(function(s){s.classList.remove('on')});
     slides.insertAdjacentHTML('afterbegin',
-      '<div class="sl on ny-slide" data-img="ny"><div class="sbg"></div><div class="stx"><p class="sk">New Year at 4W</p>'+
-      '<h1><span class="ny-top"></span> <b>'+year+'</b></h1><p class="sp"></p>'+
+      '<div class="sl on ny-slide" data-img="ny"><div class="sbg"></div><div class="stx">'+
+      '<h1><span class="ny-top">New Year at 4W</span> <b>'+year+'</b></h1><p class="sp"></p>'+
       '<button type="button" class="pill" data-act="book">Book a Table<i>→</i></button></div></div>');
-    var top=slides.querySelector('.ny-top'), sub=slides.querySelector('.ny-slide .sp');
+    var sub=slides.querySelector('.ny-slide .sp');
 
     function words(isNew){
-      top.textContent=isNew?'Happy New Year':'Here’s to';
-      sub.textContent=isNew?'Start the year with good food, good company and a table at 4W':'See the year out over chargrilled steaks, seafood and cocktails';
-      small.textContent=isNew?'Happy New Year':'Here’s to '+year;
+      sub.textContent=isNew?'Happy New Year. Start it with good food and good company':'See the year out over chargrilled steaks, seafood and cocktails';
+      small.textContent=isNew?'Happy New Year':'New Year at 4W';
     }
     words(after);
-    if(before) countdown(hero,function(){words(true)});
+    if(before) setTimeout(function(){words(true)},midnight-Date.now());
     fireworks(hero);
-  }
-
-  function countdown(hero,done){
-    var box=document.createElement('div');box.className='ny-count';box.setAttribute('role','timer');box.setAttribute('aria-label','Countdown to '+year);
-    box.innerHTML=['days','hours','minutes','seconds'].map(function(n){return '<div><b></b><span>'+n+'</span></div>'}).join('');
-    hero.appendChild(box);
-    var cells=box.querySelectorAll('b'), names=box.querySelectorAll('span'), timer=setInterval(tick,1000);
-    tick();
-    function tick(){
-      var s=Math.ceil((midnight-Date.now())/1000);
-      if(s<=0){clearInterval(timer);box.remove();done();return}
-      [Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach(function(v,i){
-        cells[i].textContent=i?String(v).padStart(2,'0'):v;
-        names[i].textContent=['day','hour','minute','second'][i]+(v===1?'':'s');
-      });
-    }
   }
 
   // Slow champagne and copper fireworks, kept to the sides so they never cross the words.
